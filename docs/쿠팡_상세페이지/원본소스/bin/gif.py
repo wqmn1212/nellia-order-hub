@@ -34,7 +34,7 @@ def one(a):
     def fix(p):
         x=np.asarray(p).copy(); x[bgm]=0; r=Image.fromarray(x,'P'); r.putpalette(pal); return r
     q=[fix(p) for p in q]
-    name=f"{k}_{m['name']}.gif"; t=f'out/gifs/_{name}'; d=9 if N<=40 else 9
+    name=f"{k}_{m['name']}.gif"; t=f'out/gifs/_{name}'; d=13 if m['name']=='led_button' else 9
     q[0].save(t,save_all=True,append_images=q[1:],duration=d*10,loop=0,optimize=False,disposal=1)
     subprocess.run(['gifsicle','-O3']+([f'--lossy={lossy}'] if lossy else [])+[t,'-o','out/gifs/'+name],check=True,stderr=subprocess.DEVNULL); os.remove(t)
     z=Image.open('out/gifs/'+name); z.seek(N//2 if z.n_frames>N//2 else 0); r=z.convert('RGB'); 

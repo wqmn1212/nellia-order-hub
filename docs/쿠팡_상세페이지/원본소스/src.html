@@ -139,27 +139,39 @@
  <div style="position:absolute;left:544px;top:210px;width:290px"><p style="font-size:54px;font-weight:800;letter-spacing:-.05em;line-height:1.25">1.7m 옷걸이<br>위로 <span style="color:var(--rose)">풍선이<br>둥실</span></p><p style="font-size:27px;line-height:1.55;color:#5C4A51;margin-top:28px;font-weight:500">바닥에 눕혀 둔<br>드라이기 바람만으로<br>천장 가까이<br>띄웠습니다.</p></div></section>
 <!-- 19 POINT4 TEMP -->
 <section data-name="point4_temp" class="b">
- <div class="hd"><span class="pt">POINT 4 · 온도</span><h2>35도부터 110도까지<br><em>네 단계로</em></h2><p class="lead">손잡이 앞면에서 바로 고르세요.<br>지금 몇 단계인지는 불빛이 알려줍니다.</p></div>
- <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0 44px;text-align:center;color:#fff">
-  <style>.t{border-radius:26px;padding:44px 0 34px}.t b{font-size:60px;font-weight:800;letter-spacing:-.05em;line-height:1}.t b small{font-size:28px}.t p{font-size:27px;font-weight:700;margin-top:18px}</style>
-  <div class="t" style="background:#5C86AE"><b>35<small>℃</small></b><p>냉풍</p></div><div class="t" style="background:#D58E9F"><b>60<small>℃</small></b><p>미온풍</p></div><div class="t" style="background:#C0607A"><b>80<small>℃</small></b><p>온풍</p></div><div class="t" style="background:#94304E"><b>110<small>℃</small></b><p>열풍</p></div></div>
- <div style="position:relative;height:900px;margin:16px 44px 110px;background:#fff;border-radius:28px;overflow:hidden">
-  <img class="free" src="img/cut_front.png" style="position:absolute;left:-92px;top:-650px;width:660px">
+ <div class="hd"><span class="pt">POINT 4 · 온도</span><h2>누를 때마다<br><em>불빛 색이 바뀝니다</em></h2><p class="lead">흰색, 파란색, 주황색, 빨간색.<br>색만 봐도 지금 온도를 알 수 있어요.</p></div>
+ <style>.lc{background:#fff;border-radius:26px;overflow:hidden;position:relative}.lc img{width:100%;height:404px;object-fit:cover}.lc .tx{display:flex;align-items:flex-end;justify-content:space-between;padding:26px 28px 28px}.lc b{font-size:66px;font-weight:800;letter-spacing:-.05em;line-height:1}.lc b small{font-size:30px;margin-left:2px;letter-spacing:-.02em}.lc p{font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1.3;text-align:right}.lc p i{display:block;font-style:normal;font-size:23px;font-weight:600;color:var(--mute)}.lc:after{content:"";position:absolute;left:0;right:0;top:404px;height:8px;background:var(--c)}</style>
+ <div class="cards2" style="padding-bottom:110px">
+  <div class="lc" style="--c:#fff"><img src="img/led_c0.png"><div class="tx"><b>35<small>℃</small></b><p><i>흰색</i>냉풍</p></div></div>
+  <div class="lc" style="--c:#2F8CFF"><img src="img/led_c1.png"><div class="tx"><b>60<small>℃</small></b><p><i>파란색</i>미온풍</p></div></div>
+  <div class="lc" style="--c:#FF8414"><img src="img/led_c2.png"><div class="tx"><b>80<small>℃</small></b><p><i>주황색</i>온풍</p></div></div>
+  <div class="lc" style="--c:#F01E28"><img src="img/led_c3.png"><div class="tx"><b>110<small>℃</small></b><p><i>빨간색</i>열풍</p></div></div></div>
+</section>
+<!-- 20 LED button -->
+<section data-name="led_button" data-gif style="height:1210px"><p style="text-align:center;font-size:56px;font-weight:800;letter-spacing:-.045em;padding-top:76px;line-height:1.28">톡 누르면 다음 온도로</p>
+ <div class="clip" data-clip="led" data-f="13" style="left:44px;top:186px;width:772px;height:900px"></div>
+ <p class="note" style="position:absolute;top:1112px;width:860px;text-align:center">실물 사진에 불빛 색을 표현한 이해를 돕기 위한 이미지</p></section>
+<!-- 21 control -->
+<section data-name="control" class="b"><div class="hd" style="padding-bottom:44px"><h2>엄지 하나로<br><em>바람과 온도를 따로</em></h2></div>
+ <div style="position:relative;height:560px;margin:0 44px 16px;background:#fff;border-radius:28px;overflow:hidden">
+  <img class="free" src="img/cut_on.png" style="position:absolute;left:-92px;top:-650px;width:660px">
   <style>.co{position:absolute;left:424px;font-size:31px;font-weight:800;letter-spacing:-.04em;line-height:1.3}.co p{font-size:24px;font-weight:500;color:#6B585F;margin-top:6px;line-height:1.45;letter-spacing:-.03em}.ln{position:absolute;height:2px;background:var(--rose)}.ln:before{content:"";position:absolute;left:-7px;top:-6px;width:14px;height:14px;border-radius:50%;background:var(--rose)}</style>
   <div class="ln" style="left:322px;top:0;width:84px" id="l1"></div><div class="co" id="c1">바람 세기 스위치<p>● ● 2단 &nbsp; ● 1단 &nbsp; ○ 끔</p></div>
-  <div class="ln" style="left:322px;top:0;width:84px" id="l2"></div><div class="co" id="c2">온도 표시 불빛<p>눈꽃 표시가 냉풍,<br>물결이 많을수록 높은 온도</p></div>
-  <div class="ln" style="left:322px;top:0;width:84px" id="l3"></div><div class="co" id="c3">온도 버튼<p>엄지로 눌러 단계 변경</p></div></div>
+  <div class="ln" style="left:322px;top:0;width:84px" id="l2"></div><div class="co" id="c2">온도 표시 불빛<p>흰색 · 파란색 · 주황색 · 빨간색</p></div>
+  <div class="ln" style="left:322px;top:0;width:84px" id="l3"></div><div class="co" id="c3">온도 버튼<p>짧게 누르면 다음 온도</p></div></div>
+ <div class="cards2" style="padding-bottom:110px"><style>.tp{background:var(--deep);color:#fff;border-radius:26px;padding:36px 32px 34px}.tp i{font-style:normal;font-size:25px;font-weight:600;color:#F1CBD6;letter-spacing:-.03em;display:block}.tp b{display:block;font-size:38px;font-weight:800;letter-spacing:-.045em;line-height:1.3;margin-top:10px}</style>
+  <div class="tp"><i>2초간 길게 누르면</i><b>바로 냉풍으로</b></div><div class="tp"><i>빨간 불빛에서 한 번 더</i><b>순환 모드 시작</b></div></div>
 </section>
 <!-- 20 thermal -->
-<section data-name="circulation" data-gif class="gif" style="height:1080px;background:#14090D;color:#fff"><p style="text-align:center;font-size:56px;font-weight:800;letter-spacing:-.045em;padding-top:84px;line-height:1.28">온도가 알아서 바뀌는<br>순환 모드</p>
- <div class="clip" data-clip="thermal" data-f="20" data-pos="50 50" style="left:44px;top:276px;width:772px;height:630px"></div><p style="position:absolute;top:938px;width:860px;text-align:center;font-size:29px;font-weight:600;color:#DCC6CD">35℃ → 60℃ → 80℃ 자동 순환 · 열화상 카메라 촬영</p></section>
-<section data-name="circulation" class="still" style="height:760px;background:#14090D;color:#fff"><p style="text-align:center;font-size:56px;font-weight:800;letter-spacing:-.045em;padding-top:84px;line-height:1.28">온도가 알아서 바뀌는<br>순환 모드</p>
+<section data-name="circulation" data-gif class="gif" style="height:1110px;background:#14090D;color:#fff"><p style="text-align:center;font-size:56px;font-weight:800;letter-spacing:-.045em;padding-top:84px;line-height:1.28">온도가 알아서 바뀌는<br>순환 모드</p>
+ <div class="clip" data-clip="thermal" data-f="20" data-pos="50 50" style="left:44px;top:276px;width:772px;height:630px"></div><p style="position:absolute;top:938px;width:860px;text-align:center;font-size:29px;font-weight:600;color:#DCC6CD">35℃ → 60℃ → 80℃ 자동 순환, 불빛도 함께 깜빡입니다<br><span style="font-size:22px;font-weight:500;color:#B79CA6">열화상 카메라 촬영</span></p></section>
+<section data-name="circulation" class="still" style="height:790px;background:#14090D;color:#fff"><p style="text-align:center;font-size:56px;font-weight:800;letter-spacing:-.045em;padding-top:84px;line-height:1.28">온도가 알아서 바뀌는<br>순환 모드</p>
  <div class="clip" data-clip="thermal" data-f="@a" style="left:32px;top:276px;width:256px;height:300px"></div><div class="clip" data-clip="thermal" data-f="@b" style="left:302px;top:276px;width:256px;height:300px"></div><div class="clip" data-clip="thermal" data-f="@c" style="left:572px;top:276px;width:256px;height:300px"></div>
- <p style="position:absolute;top:620px;width:860px;text-align:center;font-size:29px;font-weight:600;color:#DCC6CD">35℃ → 60℃ → 80℃ 자동 순환 · 열화상 카메라 촬영</p></section>
+ <p style="position:absolute;top:620px;width:860px;text-align:center;font-size:29px;font-weight:600;color:#DCC6CD">35℃ → 60℃ → 80℃ 자동 순환, 불빛도 함께 깜빡입니다<br><span style="font-size:22px;font-weight:500;color:#B79CA6">열화상 카메라 촬영</span></p></section>
 <!-- 21 POINT5 NOZZLE -->
-<section data-name="point5_nozzle" style="height:1530px;background:#F5C3CF">
+<section data-name="point5_nozzle" style="height:1530px;background:#F4BDCA">
  <div class="ph free" style="position:absolute;left:0;bottom:0;width:860px;height:1075px;background-image:url(img/nozzle.jpg)"></div>
- <div class="free" style="position:absolute;left:0;top:455px;width:860px;height:160px;background:linear-gradient(#F5C3CF,rgba(245,195,207,0))"></div>
+ <div class="free" style="position:absolute;left:0;top:455px;width:860px;height:160px;background:linear-gradient(#F4BDCA,rgba(244,189,202,0))"></div>
  <div class="hd"><span class="pt" style="color:#7E2F48">POINT 5 · 노즐</span><h2>가까이 대면 착,<br>자석 스타일링 노즐</h2><p class="lead" style="color:#5A2E3C">바람을 한곳으로 모아<br>앞머리와 끝선을 다듬을 때 좋아요.</p></div>
  <span class="tag" style="right:44px;bottom:44px">연출 이미지 · 가상인물</span>
 </section>
@@ -220,6 +232,7 @@
  <div class="qa"><b>들고도 쓸 수 있나요?</b><p>네. 거치대에서 떼면 코드 제외 291g 핸디 드라이기입니다.</p></div>
  <div class="qa"><b>소음은 어느 정도인가요?</b><p>2단 기준 78dB입니다. 늦은 밤에는 1단으로 쓰시면 소리가 줄어듭니다.</p></div>
  <div class="qa"><b>해외여행에 가져가도 되나요?</b><p>220V 60Hz 전용입니다. 110V 지역에서는 사용하실 수 없습니다.</p></div>
+ <div class="qa"><b>지금 몇 도인지 어떻게 아나요?</b><p>불빛 색으로 알 수 있습니다. 흰색 35℃, 파란색 60℃, 주황색 80℃, 빨간색 110℃이고 온도 버튼을 누를 때마다 바뀝니다.</p></div>
  <div class="qa"><b>필터는 따로 사야 하나요?</b><p>아니요. 떼어내 먼지를 털고 계속 쓰는 필터입니다. 별도 판매하지 않습니다.</p></div>
  <div class="qa"><b>전기는 얼마나 쓰나요?</b><p>하루 10분 쓰시면 한 달에 약 6.5kWh입니다. 요금은 가정의 사용량 구간에 따라 달라집니다.</p></div>
  <div style="height:100px"></div></section>
@@ -231,7 +244,7 @@
   <div class="dl" style="left:226px;top:88px;width:184px;height:2px"></div><div class="dt" style="left:276px;top:42px">84mm</div>
   <div class="dl" style="left:546px;top:88px;width:121px;height:2px"></div><div class="dt" style="left:564px;top:42px">48mm</div>
   <div class="dl" style="left:276px;top:694px;width:84px;height:2px"></div><div class="dt" style="left:228px;top:704px">손잡이 폭 38mm</div></div>
- <div class="tbl"><div><b>모델명</b><span>넬리아 헤어드라이기 NEL330-PK</span></div><div><b>색상</b><span>넬리아 로즈(핑크)</span></div><div><b>크기 · 무게</b><span>250 × 84 × 48mm · 291g(코드 제외)</span></div><div><b>정격</b><span>220V, 60Hz · 1,300W</span></div><div><b>모터</b><span>BLDC 110,000RPM</span></div><div><b>바람 세기</b><span>2단계</span></div><div><b>온도</b><span>4단계 35 / 60 / 80 / 110℃ + 순환 모드</span></div><div><b>소음</b><span>78dB (2단 기준)</span></div><div><b>코드 길이</b><span>1.8m</span></div><div><b>거치대</b><span>가로 63mm, 두께 6mm · 3M 양면테이프</span></div><div><b>제조국</b><span>중국</span></div></div><div style="height:110px"></div></section>
+ <div class="tbl"><div><b>모델명</b><span>넬리아 헤어드라이기 NEL330-PK</span></div><div><b>색상</b><span>넬리아 로즈(핑크)</span></div><div><b>크기 · 무게</b><span>250 × 84 × 48mm · 291g(코드 제외)</span></div><div><b>정격</b><span>220V, 60Hz · 1,300W</span></div><div><b>모터</b><span>BLDC 110,000RPM</span></div><div><b>바람 세기</b><span>2단계</span></div><div><b>온도</b><span>35℃ 흰색 · 60℃ 파란색<br>80℃ 주황색 · 110℃ 빨간색<br>순환 모드 35 → 60 → 80℃</span></div><div><b>소음</b><span>78dB (2단 기준)</span></div><div><b>코드 길이</b><span>1.8m</span></div><div><b>거치대</b><span>가로 63mm, 두께 6mm · 3M 양면테이프</span></div><div><b>제조국</b><span>중국</span></div></div><div style="height:110px"></div></section>
 <!-- 36 notice -->
 <section data-name="notice"><div class="hd" style="padding:90px 48px 44px"><h2 style="font-size:50px">구매 전 확인해 주세요</h2></div>
  <div style="padding:0 48px 90px;font-size:24px;line-height:1.62;color:#5C4A51;font-weight:500"><style>.n3{font-size:28px;font-weight:800;color:var(--ink);margin:34px 0 12px}.n3:first-of-type{margin-top:0} .li{padding-left:20px;position:relative;margin-bottom:8px}.li:before{content:"";position:absolute;left:3px;top:17px;width:6px;height:6px;border-radius:50%;background:var(--pink)}</style>

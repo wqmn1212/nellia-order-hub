@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><link rel="stylesheet" href="../page.css"><style>
+body{margin:0;width:772px;height:900px;overflow:hidden;font-family:Pretendard}
+#s{position:relative;width:772px;height:900px;background:linear-gradient(160deg,#FFF6F8,#F9E3E9);overflow:hidden}
+#p{position:absolute;left:-44px;top:-110px;width:568px}
+.led{position:absolute;width:0;height:0}.led i{position:absolute;border-radius:50%;transform:translate(-50%,-50%)}
+#rip{position:absolute;border:4px solid #A34E68;border-radius:50%;transform:translate(-50%,-50%);opacity:0}#dn{position:absolute;border-radius:50%;transform:translate(-50%,-50%);background:#5A2036;opacity:0;width:92px;height:92px}
+#tok{position:absolute;font-size:34px;font-weight:800;letter-spacing:-.04em;color:#8A3A53;opacity:0}
+.row{position:absolute;left:484px;width:264px;height:150px;border-radius:26px;letter-spacing:-.045em;color:#241A1E}
+.row b{position:absolute;left:28px;top:58px;font-size:58px;font-weight:800;line-height:1}.row b small{font-size:28px}.row p{position:absolute;left:66px;top:22px;font-size:27px;font-weight:700;line-height:1;margin:0}.row i{position:absolute;left:28px;top:22px;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(36,26,30,.28)}
+</style><body><div id="s"><img id="p" src="../img/panel.png"><div id="dn"></div><div id="led"></div><div id="rip"></div><div id="tok">톡</div><div id="rows"></div></div><script>
+const K=568/1248,ox=-44,oy=-110,X=637*K+ox,LY=[1271,1143,1015,887].map(v=>v*K+oy),BY=1484*K+oy;
+const N=['흰색','파란색','주황색','빨간색'];const C=[['냉풍',35,'255,255,255','255,255,255'],['미온풍',60,'47,140,255','130,190,255'],['온풍',80,'255,132,20','255,196,120'],['열풍',110,'240,30,40','255,130,120']];
+rows.innerHTML=C.map((c,i)=>`<div class="row" style="top:${120+(3-i)*170}px"><i style="background:rgb(${c[2]})"></i><p>${N[i]} · ${c[0]}</p><b>${c[1]}<small>℃</small></b></div>`).join('');
+window.set=(st,on,pr)=>{ // st stage, on 0..1 brightness, pr 0..1 press progress (or -1)
+ const c=C[st],y=LY[st]; led.innerHTML=on<=0?'':`<div class="led" style="left:${X}px;top:${y}px;opacity:${on}"><i style="width:170px;height:170px;background:radial-gradient(circle,rgba(${c[2]},.62),rgba(${c[2]},.26) 34%,rgba(${c[2]},0) 70%)"></i><i style="width:56px;height:56px;background:radial-gradient(circle,rgba(${c[2]},.95) 40%,rgba(${c[2]},0) 72%)"></i><i style="width:23px;height:23px;background:radial-gradient(circle,#fff 8%,rgb(${c[3]}) 45%,rgb(${c[2]}) 82%)"></i></div>`;
+ rip.style.cssText=`left:${X}px;top:${BY}px;width:${96+90*Math.max(pr,0)}px;height:${96+90*Math.max(pr,0)}px;opacity:${pr<0?0:1-pr}`; dn.style.cssText=`left:${X}px;top:${BY}px;opacity:${pr<0?0:.16*(1-pr)}`; tok.style.cssText=`left:${X+74}px;top:${BY+20}px;opacity:${pr<0?0:Math.min(1,1.6*(1-pr))}`;
+ document.querySelectorAll('.row').forEach((r,i)=>{r.style.background=i===st?'#fff':'transparent';r.style.boxShadow=i===st?'0 10px 30px rgba(120,50,75,.16)':'none';r.style.opacity=i===st?1:.5})};
+set(0,1,-1)</script></body></html>

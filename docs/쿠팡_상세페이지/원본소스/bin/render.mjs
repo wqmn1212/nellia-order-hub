@@ -1,6 +1,6 @@
 import {createRequire} from 'module'; const require=createRequire(import.meta.url);
 const {chromium}=require('playwright'); import fs from 'fs';
-const [,, mode='gif', only='', dsf='2']=process.argv; const out=`${process.env.OUT||'out'}/${mode}`; fs.mkdirSync(out,{recursive:true});
+const [,, mode='gif', only='', dsf='2']=process.argv; const out=`out/${mode}`; fs.mkdirSync(out,{recursive:true});
 const b=await chromium.launch(); const ids0=[...fs.readFileSync('page.html','utf8').matchAll(/<section[^>]*data-id="(\d+)"/g)].map(m=>m[1]);
 const ids=ids0.filter(i=>!only||only.split(',').includes(i)); const meta={}; const K=4;
 await Promise.all([...Array(K).keys()].map(async w=>{
