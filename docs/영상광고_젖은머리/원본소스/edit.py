@@ -9,7 +9,7 @@ t=0; vs=[]; aus=[]; marks=[]
 for i,s in enumerate(T['shots']):
     a,b,sp_=rnd(s['in']),rnd(s['out']),s.get('speed',1); d=rnd((b-a)/sp_)
     if s['src']=='pack':
-        k=add('-framerate','24','-i',f'{R}/pack/f/%04d.jpg'); fl.append(f'[{k}:v]trim=0:{d},setpts=PTS-STARTPTS,setsar=1,format=yuv420p[v{i}]')
+        k=add('-framerate','24','-i',f'{R}/{T.get('pack','pack')}/f/%04d.jpg'); fl.append(f'[{k}:v]trim=0:{d},setpts=PTS-STARTPTS,setsar=1,format=yuv420p[v{i}]')
     else:
         k=add('-i',f'{R}/dl/{s["src"]}.mp4'); z=s.get('zoom')
         p=s.get('push',0); sc=f"scale=w='2*trunc(540*(1+{p}*t/{d}))':h='2*trunc(960*(1+{p}*t/{d}))':eval=frame:flags=lanczos,crop=1080:1920" if p else 'scale=1080:1920:flags=lanczos'
@@ -20,7 +20,7 @@ for i,s in enumerate(T['shots']):
     vs.append(f'[v{i}]'); marks.append((round(t,3),s['src'],a,b)); t=rnd(t+d)
 total=t; fl.append(''.join(vs)+f'concat=n={len(vs)}:v=1:a=0[base]'); cur='base'
 for j,c in enumerate(T['caps']):
-    k=add('-loop','1','-framerate','24','-t',str(total),'-i',f'{R}/cap/{c["id"]}.png')
+    k=add('-loop','1','-framerate','24','-t',str(total),'-i',f'{R}/{T.get('capdir','cap')}/{c["id"]}.png')
     fl.append(f'[{k}:v]format=rgba,fade=t=in:st={c["t"]}:d=0.1:alpha=1,fade=t=out:st={c["t"]+c["d"]-.12:.3f}:d=0.12:alpha=1[c{j}]')
     fl.append(f"[{cur}][c{j}]overlay=enable='between(t,{c['t']},{c['t']+c['d']})'[o{j}]"); cur=f'o{j}'
 for j,m in enumerate(T['music']):
