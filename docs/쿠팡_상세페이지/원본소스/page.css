@@ -1,0 +1,43 @@
+:root{--ink:#241A1E;--plum:#2E1E25;--rose:#A34E68;--deep:#8A3A53;--pink:#E3A9B9;--blush:#FBEFF2;--blush2:#F6E1E7;--paper:#FFFFFF;--mute:#7C6A71;--line:#EEDFE4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:860px;font-family:Pretendard;color:var(--ink);word-break:keep-all;-webkit-font-smoothing:antialiased;letter-spacing:-.02em}
+section{width:860px;position:relative;overflow:hidden;background:var(--paper)}
+section.b{background:var(--blush)} section.d{background:var(--plum);color:#fff}
+.hd{text-align:center;padding:120px 48px 56px}
+.pt{display:inline-block;font-size:25px;font-weight:700;color:var(--rose);letter-spacing:.06em;margin-bottom:22px}
+.d .pt{color:var(--pink)}
+h2{font-size:64px;line-height:1.22;font-weight:800;letter-spacing:-.045em}
+h2 em{font-style:normal;color:var(--rose)} .d h2 em{color:var(--pink)}
+.lead{font-size:29px;line-height:1.58;font-weight:500;color:#5C4A51;margin-top:26px} .d .lead{color:#DCC6CD}
+.lead b{color:var(--ink);font-weight:700} .d .lead b{color:#fff}
+.note{font-size:22px;line-height:1.5;color:var(--mute);font-weight:500} .d .note{color:#B79CA6}
+.tag{position:absolute;font-size:20px;font-weight:600;color:#fff;background:rgba(36,26,30,.46);padding:7px 13px;border-radius:8px;letter-spacing:-.01em;z-index:5}
+img{display:block} .full{width:860px}
+.ph{position:relative;overflow:hidden;background-size:cover;background-position:center}
+.r{border-radius:28px}
+.clip{position:absolute;overflow:hidden;background-size:cover;border-radius:24px;background-color:#ddd}
+.ov{position:absolute;z-index:4}
+.pill{font-size:24px;font-weight:700;color:#fff;background:rgba(36,26,30,.62);padding:9px 18px;border-radius:999px;white-space:nowrap}
+.mode-gif .still{display:none!important} .mode-still .gif{display:none!important}
+/* hero */
+.hero h1{font-size:92px;line-height:1.13;font-weight:800;letter-spacing:-.055em}
+.chips{display:flex;gap:0;background:#fff;border-radius:26px;box-shadow:0 18px 50px rgba(138,58,83,.16);position:absolute;left:44px;right:44px;bottom:44px}
+.chips div{flex:1;text-align:center;padding:28px 0 26px;position:relative} .chips div+div:before{content:"";position:absolute;left:0;top:30px;bottom:30px;width:1px;background:var(--line)}
+.chips b{display:block;font-size:37px;font-weight:800;letter-spacing:-.04em} .chips span{font-size:22px;color:var(--mute);font-weight:600}
+/* numbers */
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 44px 120px}
+.nums div{background:var(--blush);border-radius:28px;padding:40px 34px 36px} .nums div.k{background:var(--deep);color:#fff}
+.nums b{font-size:62px;font-weight:800;letter-spacing:-.05em;line-height:1;display:block} .nums b small{font-size:32px;font-weight:700;letter-spacing:-.03em;margin-left:4px}
+.nums span{display:block;margin-top:18px;font-size:27px;font-weight:700} .nums i{display:block;font-style:normal;font-size:21px;margin-top:6px;color:var(--mute);font-weight:500} .nums .k i{color:#F1CBD6}
+/* list */
+.lab{font-size:28px;font-weight:700;margin-top:22px;letter-spacing:-.03em} .lab+p{font-size:23px;color:var(--mute);line-height:1.5;margin-top:8px;font-weight:500}
+.noov .ov{visibility:hidden}
+.onlyov,.onlyov section{background:transparent!important} .onlyov section *{visibility:hidden} .onlyov section .ov,.onlyov section .ov *{visibility:visible}
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 44px}
+.tbl{margin:0 44px;border-top:2px solid var(--ink)} .tbl div{display:flex;border-bottom:1px solid var(--line);padding:23px 4px;font-size:25px;line-height:1.45} .tbl b{width:226px;flex:none;font-weight:700;color:var(--deep)} .tbl span{flex:1;font-weight:500}
+.qa{margin:0 44px 18px;background:#fff;border-radius:26px;padding:36px 36px 34px} .qa b{display:block;font-size:30px;font-weight:800;letter-spacing:-.035em;line-height:1.35} .qa p{font-size:26px;line-height:1.55;color:#5C4A51;margin-top:14px;font-weight:500}
+.stepn{font-size:22px;font-weight:800;color:var(--rose)}
+.hd{position:relative;z-index:3}
+.mm{font-size:30px;letter-spacing:-.02em;margin-left:3px}
+.t b small{letter-spacing:-.02em;margin-left:2px}
+.chips b{font-size:35px}
