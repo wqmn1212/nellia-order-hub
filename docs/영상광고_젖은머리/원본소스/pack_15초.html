@@ -3,9 +3,9 @@
 @font-face{font-family:P;src:url(file:///root/.fonts/Pretendard-Bold.otf);font-weight:700}
 *{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;font-family:P,Pretendard;color:#241A1E;background:linear-gradient(178deg,#FBE6EA 0%,#F6C9D3 62%,#F1B5C4 100%);position:relative}
 .disc{position:absolute;left:560px;top:330px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,#fff9,#fff0 68%)}
-#prod{position:absolute;left:652px;top:392px;width:372px;transform-origin:50% 16%}
+#prod{position:absolute;left:652px;top:392px;width:372px;transform-origin:186px 181.6px}
 #prod img{width:100%;display:block;filter:drop-shadow(26px 30px 26px #8a3a5340)}
-svg{position:absolute;inset:0}
+svg,#cord{position:absolute;inset:0;width:1080px;height:1920px}#cord{filter:drop-shadow(20px 24px 18px #8a3a5340)}
 .t{position:absolute;left:84px}
 #h1{top:290px;font-weight:700;font-size:132px;line-height:1.16;letter-spacing:-.045em}
 #logo{top:668px;height:92px}
@@ -13,18 +13,30 @@ svg{position:absolute;inset:0}
 #spec{top:872px;font-size:40px;line-height:1.62;letter-spacing:-.02em;font-weight:700;color:#3b2a31}
 #foot{top:1108px;font-size:25px;line-height:1.5;letter-spacing:-.01em;color:#7b5a65}
 </style></head><body><div class="disc"></div>
-<svg viewBox="0 0 1080 1920"><path id="cord" d="M838 1518 C838 1620 846 1700 834 1790 S816 1890 812 1960" fill="none" stroke="#1d1a1c" stroke-width="19" stroke-linecap="round"/><g id="hit" stroke="#fff" stroke-width="9" stroke-linecap="round"></g></svg>
-<div id="prod"><img src="product.png"></div>
+<canvas id="cord" width="2160" height="3840"></canvas>
+<svg viewBox="0 0 1080 1920"><g id="hit" stroke="#fff" stroke-width="9" stroke-linecap="round"></g></svg>
+<div id="prod"><img src="product_cord.png"></div>
 <div class="t" id="h1">젖은 머리,<br>다 덤벼.</div><img class="t" id="logo" src="logo_rose.png"><div class="t" id="name">넬리아 헤어드라이기</div>
 <div class="t" id="spec">무타공 벽걸이<br>가벼운 291g<br>110,000RPM</div>
 <div class="t" id="foot">무게는 코드 제외<br>영상은 재미를 위해 연출한 장면입니다</div>
 <script>
 const g=document.getElementById('hit');const cx=838,cy=568;for(let i=0;i<14;i++){const a=i/14*Math.PI*2;const l=document.createElementNS('http://www.w3.org/2000/svg','line');l.dataset.a=a;g.appendChild(l)}
 const cl=(x)=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-cl(x),3);
+const S0=0.30;
+const pose=t=>{const p=cl(t/S0);let x=(1-Math.pow(p,1.6))*620,r=(1-p)*26,sc=1+(1-p)*.22;if(t>S0){const u=t-S0,d=Math.exp(-u*9)*Math.cos(u*34);r=-5*d*(u<1?1:0);sc=1-0.035*d*(u<1?1:0)}return{x,y:(1-p)*-90,r:r*Math.PI/180,sc}};
+const tex=new Image();tex.src='cordtex.png';const K=372/900,OX=652+186,OY=392+181.6,W_=65.5*K;
+// 고무 목 끝에서 시작해 아래로 늘어지는 전선: 시작점·방향은 제품을 따라가고, 아래쪽은 조금 늦게 따라와 흔들리다 멈춤
+const cord=t=>{const c=document.getElementById('cord'),g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,2160,3840);g.scale(2,2);
+ const q=pose(t),lx=447.5*K-186,ly=2908*K-181.6,co=Math.cos(q.r),si=Math.sin(q.r),A=[OX+q.x+q.sc*(lx*co-ly*si),OY+q.y+q.sc*(lx*si+ly*co)],dn=[-si,co],w=W_*q.sc;
+ const lag=pose(Math.max(0,t-.09)).x,u=Math.max(0,t-S0),sw=t>S0?-46*Math.exp(-u*3.6)*Math.sin(u*8.5):0,B=[800+lag*.92+sw,2010];
+ const P=[A,[A[0]+dn[0]*135,A[1]+dn[1]*135],[B[0]+46+sw*.5,B[1]-170],B],bz=(k,i)=>{const m=1-k;return m*m*m*P[0][i]+3*m*m*k*P[1][i]+3*m*k*k*P[2][i]+k*k*k*P[3][i]};
+ g.beginPath();g.moveTo(...P[0]);g.bezierCurveTo(...P[1],...P[2],...P[3]);g.lineWidth=w;g.strokeStyle='#121214';g.stroke();g.globalCompositeOperation='source-atop';
+ const N=1500;let px=bz(0,0),py=bz(0,1);for(let i=1;i<=N;i++){const x=bz(i/N,0),y=bz(i/N,1),a=Math.atan2(y-py,x-px)-Math.PI/2;g.save();g.translate(px,py);g.rotate(a);g.drawImage(tex,0,0,64,4,-w/2-.3,-.5,w+.6,1.6);g.restore();px=x;py=y}
+ g.globalCompositeOperation='source-atop';const n=g.createLinearGradient(A[0],A[1],A[0]+dn[0]*30,A[1]+dn[1]*30);n.addColorStop(0,'rgba(0,0,0,.75)');n.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=n;g.fillRect(0,0,1080,1920);g.globalCompositeOperation='source-over'};
 window.seek=(t)=>{const s=0.30;const p=cl(t/s);const pr=document.getElementById('prod');
  let x=(1-Math.pow(p,1.6))*620,r=(1-p)*26,sc=1+(1-p)*.22;if(t>s){const u=t-s;const d=Math.exp(-u*9)*Math.cos(u*34);r=-5*d*(u<1?1:0);sc=1-0.035*d*(u<1?1:0)}
- pr.style.transform=`translate(${x}px,${(1-p)*-90}px) rotate(${r}deg) scale(${sc})`;document.getElementById('cord').style.opacity=t>=s?1:0;
+ pr.style.transform=`translate(${x}px,${(1-p)*-90}px) rotate(${r}deg) scale(${sc})`;cord(t);
  const u=cl((t-s)/.34);g.style.opacity=(t<s||u>=1)?0:1-u;[...g.children].forEach(l=>{const a=+l.dataset.a,r1=225+u*90,r2=r1+70*(1-u*.6);l.setAttribute('x1',cx+Math.cos(a)*r1);l.setAttribute('y1',cy+Math.sin(a)*r1);l.setAttribute('x2',cx+Math.cos(a)*r2);l.setAttribute('y2',cy+Math.sin(a)*r2)});
  [['h1',.38],['logo',.6],['name',.7],['spec',.85],['foot',1.0]].forEach(([id,d])=>{const k=eo((t-d)/.4),e=document.getElementById(id);e.style.opacity=k;e.style.transform=`translateY(${(1-k)*34}px)`})};
-seek(9);
+tex.decode().then(()=>{window.ready=1;seek(9)});
 </script></body></html>
