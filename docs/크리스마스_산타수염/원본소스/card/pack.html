@@ -1,0 +1,22 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:P;src:url(file:///root/.fonts/pt/Pretendard-Regular.otf);font-weight:400}
+@font-face{font-family:P;src:url(file:///root/.fonts/pt/Pretendard-SemiBold.otf);font-weight:600}
+@font-face{font-family:P;src:url(file:///root/.fonts/Pretendard-Bold.otf);font-weight:700}
+@font-face{font-family:P;src:url(file:///root/.fonts/pt/Pretendard-ExtraBold.otf);font-weight:800}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;font-family:P;position:relative;background:radial-gradient(circle at 76% 32%,#3F7A66 0%,#24574A 38%,#143A31 100%)}
+canvas{position:absolute;inset:0}.e{position:absolute;letter-spacing:-.04em}
+#prod{position:absolute;left:622px;top:440px;width:372px;transform-origin:50% 100%;filter:drop-shadow(24px 28px 26px #06201a66)}
+#hat{position:absolute;left:590px;top:256px;width:451px;filter:drop-shadow(6px 14px 10px #06201a55)}
+</style><canvas id=s width=1080 height=1920></canvas>
+<img id=prod src="product_cord.png"><img id=hat src="hat_cut.png">
+<div class="e a" style="left:76px;top:560px;font-size:116px;font-weight:800;line-height:1.16;color:#fff">메리<br>크리스마스</div>
+<div class="e a" style="left:80px;top:866px;font-size:50px;font-weight:600;line-height:1.42;color:#F9CFD8;letter-spacing:-.03em">오늘은 꼭 말리고<br>주무세요.</div>
+<img class="e a" src="logo_white.png" style="left:76px;top:1120px;height:92px"><div class="e a" style="left:80px;top:1234px;font-size:39px;font-weight:700;color:#F9CFD8;letter-spacing:-.02em">넬리아 헤어드라이기</div>
+<div class="e a" style="left:80px;top:1296px;font-size:32px;font-weight:600;color:#fff;letter-spacing:-.02em">무타공 벽걸이 · 291g · 110,000RPM</div>
+<div class="e a" style="left:80px;top:1392px;font-size:25px;line-height:1.5;color:#BFD6CD;letter-spacing:-.01em">무게는 코드 제외<br>영상은 재미를 위해 연출한 장면입니다</div>
+<script>let r=11;const R=()=>(r=(r*16807)%2147483647)/2147483647,F=[...Array(120)].map(()=>({x:R()*1080,y:R()*1960,v:70+R()*120,a:R()*6,s:2+R()*8,o:.4+R()*.5}));
+const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-cl(x),3),HIT=1.12;
+window.draw=t=>{const g=document.getElementById('s').getContext('2d');g.clearRect(0,0,1080,1920);for(const f of F){const y=(f.y+f.v*t)%1960-20,x=f.x+Math.sin(t*1.3+f.a)*16;const T=x<580&&((y>540&&y<1030)||(y>1100&&y<1480));g.globalAlpha=f.o*(T?.18:1);g.fillStyle='#fff';g.beginPath();g.arc(x,y,f.s,0,7);g.fill()}
+const u=t-HIT,q=u>0?Math.exp(-u*7)*Math.cos(u*26):0;prod.style.transform=`translateY(${(1-eo(t/.45))*260}px) scale(${1+.012*q},${1-.022*q})`;prod.style.opacity=cl(t/.15);
+const p=cl((t-.55)/(HIT-.55)),y=-760*(1-p*p);hat.style.opacity=t>.55?1:0;hat.style.transform=`translate(${(1-p)*-70}px,${y+(u>0?22*q:0)}px) rotate(${-8+(1-p)*34+(u>0?-4*Math.exp(-u*5)*Math.sin(u*22):0)}deg) scale(${1+.03*q},${1-.05*q})`;
+document.querySelectorAll('.a').forEach((e,i)=>{const s=[.12,.5,1.25,1.33,1.41,1.55][i],k=eo((t-s)/.3);e.style.opacity=k;e.style.transform=`translateY(${(1-k)*26}px)`})}</script>

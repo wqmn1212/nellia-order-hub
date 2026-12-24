@@ -1,0 +1,31 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:P;src:url(file:///root/.fonts/pt/Pretendard-Regular.otf);font-weight:400}
+@font-face{font-family:P;src:url(file:///root/.fonts/pt/Pretendard-SemiBold.otf);font-weight:600}
+@font-face{font-family:P;src:url(file:///root/.fonts/Pretendard-Bold.otf);font-weight:700}
+@font-face{font-family:P;src:url(file:///root/.fonts/pt/Pretendard-ExtraBold.otf);font-weight:800}
+*{margin:0;box-sizing:border-box}body{font-family:P;background:#888;color:#241A1E}
+.c{position:relative;width:1080px;height:1350px;overflow:hidden;margin-bottom:20px}
+.s{position:relative;width:1080px;height:1920px;overflow:hidden;margin-bottom:20px}
+.bg{position:absolute;left:0;width:1080px}
+.t{position:absolute;left:60px;right:60px;text-align:center;font-weight:700;color:#fff;-webkit-text-stroke:14px #241A1E;paint-order:stroke fill;letter-spacing:.012em;line-height:1.24;font-size:92px}
+.sfx{position:absolute;font-weight:800;color:#fff;-webkit-text-stroke:30px #A34E68;paint-order:stroke fill;letter-spacing:.02em;line-height:1}
+.end{background:radial-gradient(circle at 76% 34%,#3F7A66 0%,#24574A 38%,#143A31 100%)}
+.prod{position:absolute;filter:drop-shadow(24px 28px 26px #8a3a5344)}.hat{position:absolute;filter:drop-shadow(6px 14px 10px #8a3a5333)}
+.e{position:absolute;letter-spacing:-.04em}
+.snow{position:absolute;inset:0}
+</style>
+<div class=c id=c1><img class=bg src="../gen/b2.png" style="top:-12px"><div class=t style="top:36px;font-size:98px">크리스마스이브,<br>젖은 수염이 나타났다.</div></div>
+<div class=c id=c2><img class=bg src="../gen/a3.png" style="top:-352px"><div class=t style="bottom:64px">수염도 안 말리고<br>오셨어요?</div></div>
+<div class=c id=c3><img class=bg src="../gen/a4.png" style="top:-330px"><div class=sfx style="left:70px;bottom:70px;font-size:250px;transform:rotate(-7deg)">콰아아</div></div>
+<div class=c id=c4><img class=bg src="../gen/b5.png" style="top:-300px"><div class=t style="bottom:60px">벽에 탁 붙여 두면,<br>포장은 두 손으로.</div></div>
+<div class=c id=c5><img class=bg src="../gen/a6.png" style="top:-250px"><div class=t style="bottom:64px">선물보다<br>수염이 더 인기다.</div></div>
+<div class="c end" id=c6><canvas class=snow width=1080 height=1350></canvas>
+<img class=prod src="product_cord.png" style="left:648px;top:262px;width:345px"><img class=hat src="hat_cut.png" style="left:618px;top:92px;width:418px;transform:rotate(-8deg)">
+<div class=e style="left:80px;top:330px;font-size:114px;font-weight:800;line-height:1.16;color:#fff">메리<br>크리스마스</div>
+<div class=e style="left:84px;top:628px;font-size:48px;font-weight:600;line-height:1.42;color:#F9CFD8;letter-spacing:-.03em">오늘은 꼭 말리고<br>주무세요.</div>
+<img class=e src="logo_white.png" style="left:80px;top:948px;height:88px"><div class=e style="left:84px;top:1060px;font-size:37px;font-weight:700;color:#F9CFD8;letter-spacing:-.02em">넬리아 헤어드라이기</div>
+<div class=e style="left:84px;top:1118px;font-size:31px;font-weight:600;color:#fff;letter-spacing:-.02em">무타공 벽걸이 · 291g · 110,000RPM</div>
+<div class=e style="left:84px;top:1230px;font-size:24px;line-height:1.5;color:#BFD6CD;letter-spacing:-.01em">무게는 코드 제외. 그림은 재미를 위해 연출한 장면입니다.</div></div>
+<div class=s id=story><img class=bg src="../gen/a6.png" style="top:-8px;height:1936px"><div class=t style="top:1262px;left:20px;right:20px;font-size:128px;-webkit-text-stroke-width:18px">메리 크리스마스</div><div class=t style="top:1438px;font-size:66px;-webkit-text-stroke-width:12px">오늘은 꼭 말리고 주무세요.</div></div>
+<div class=s id=cover><img class=bg src="../gen/b2.png" style="top:-8px;height:1936px"><div class=t style="bottom:430px;font-size:98px">크리스마스이브,<br>젖은 수염이 나타났다.</div></div>
+<script>let r=7;const R=()=>(r=(r*16807)%2147483647)/2147483647;document.querySelectorAll('canvas').forEach(c=>{const g=c.getContext('2d');for(let i=0;i<95;i++){g.beginPath();g.fillStyle='rgba(255,255,255,'+(.45+R()*.5)+')';const x=R()*c.width,y=R()*c.height;if(x<575&&((y>330&&y<790)||(y>930&&y<1290)))continue;g.arc(x,y,2+R()*8,0,7);g.fill()}})</script>
