@@ -21,7 +21,7 @@ def one(i):
     bg,keep,m=plate(F,i,cx,cy,rd+3,m,UO[i])
     fl=(u>nw/2-3)&(u<nw*.85)&(v>-48)&(v<3); ex=cv2.remap(f,(a[0]+u*p[0]+5*d[0]).astype(np.float32),(a[1]+u*p[1]+5*d[1]).astype(np.float32),cv2.INTER_LINEAR); bg=np.where(fl[...,None],ex,bg)
     e=nd.gaussian_filter((m|keep).astype(np.float32),.6)[...,None]*(v<2)[...,None]*(~front)[...,None]
-    na,_=neckarea(F[i],a[0],a[1],nw,60,phi); hc=np.median(f[pink(F[i])&~front&(np.abs(u)<nw*.3)&(v>8)&(v<34)].reshape(-1,3),0); o=sprite(a[0],a[1],s,phi,True,body,neck=nw/(128*s),cut=(NY+5,NY+24),neckcol=hc); w=np.maximum(np.clip(3-v,0,1)*(~front),nd.gaussian_filter((na&~front).astype(np.float32),.6)); al=o[1]*w[...,None]
+    na,_=neckarea(F[i],a[0],a[1],nw,60,phi); na&=~grow(front,3); o=sprite(a[0],a[1],s,phi,True,body,neck=nw/(128*s)); w=np.maximum(np.clip(3-v,0,1)*(~front),nd.gaussian_filter((na&~front).astype(np.float32),.6)); al=o[1]*w[...,None]
     g=f*(1-e)+bg*e; return (g*(1-al)+np.minimum(o[0]/np.maximum(o[1],1e-3),255)*al).clip(0,255).astype(np.uint8)
 if __name__=='__main__':
     import multiprocessing as mp; cv2.setNumThreads(1)
